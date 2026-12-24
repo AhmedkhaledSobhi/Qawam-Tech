@@ -1,0 +1,27 @@
+/* QAWAM TECH — قوام تك | Brand colors */
+:root {
+  --qawam-navy: #071E4A;
+  --qawam-blue: #0077B6;
+  --qawam-teal: #00A6A6;
+  --qawam-teal-light: #E6F6F6;
+  --qawam-bg: #F4F7FA;
+  --qawam-surface: #FFFFFF;
+  --qawam-text: #071E4A;
+  --qawam-text-secondary: #5B6B7F;
+  --qawam-border: #DCE6EF;
+  --qawam-success: #00A6A6;
+  --qawam-warning: #F5A524;
+  --qawam-error: #E5484D;
+  --qawam-gradient: linear-gradient(135deg, #071E4A 0%, #0077B6 50%, #00A6A6 100%);
+  --qawam-font-ar: "Cairo", "Tajawal", sans-serif;
+  --qawam-font-en: "Inter", "Poppins", sans-serif;
+  
+
+  
+  --sidebar-bg: #071E4A;
+  --sidebar-hover: #0E2C63;
+  --sidebar-active: #00A6A6;
+  --sidebar-text: #B9C6D8;
+  --sidebar-text-active: #FFFFFF;
+}
+
