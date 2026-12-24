@@ -3,12 +3,13 @@ import { useState } from "react";
 /* QAWAM TECH — Login / Register (flat colors, no gradient, RTL Arabic) */
 const NAVY = "#071E4A";
 const TEAL = "#00A6A6";
-
+// #071e4a
+import logo from '../assets/image/favicon.svg';
 function SidePanel({ mode }) {
   return (
     <aside className="hidden lg:flex w-[38%] flex-col justify-between p-10 text-white" style={{ background: NAVY }}>
       <div className="text-center mt-10">
-        <img src="/favicon.png" alt="QAWAM" className="w-24 h-24 mx-auto rounded-3xl bg-white p-2" />
+        <img src={logo} alt="QAWAM" className="w-24 h-24 mx-auto rounded-3xl bg-white p-2" />
         <h2 className="mt-8 text-3xl font-bold leading-snug">
           {mode === "login" ? <>منصة ذكية<br />لإدارة أعمالك بثقة</> : <>انضم إلى<br />قوام تك الآن</>}
         </h2>
@@ -40,8 +41,8 @@ export default function AuthPage() {
         <main className="flex-1 p-8 lg:p-12">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 font-bold" style={{ color: NAVY }}>
-              <img src="/favicon.png" alt="" className="w-9 h-9" />
-              QAWAM <span style={{ color: TEAL }}>TECH</span>
+              <span style={{ color: TEAL }}>TECH</span>QAWAM
+              <img src={logo} alt="" className="w-9 h-9" />
             </div>
             <button className="border border-[#DCE6EF] rounded-lg px-3 py-1.5 text-sm text-[#5B6B7F]">🌐 العربية ▾</button>
           </div>
@@ -85,13 +86,13 @@ export default function AuthPage() {
             {isLogin ? (
               <div className="flex items-center justify-between text-sm">
                 <label className="flex items-center gap-2 text-[#5B6B7F]">
-                  <input type="checkbox" className="accent-[#00A6A6] w-4 h-4" /> تذكرني
+                  <input type="checkbox" className="accent-[#071e4a] w-4 h-4" /> تذكرني
                 </label>
                 <a href="#" style={{ color: TEAL }}>نسيت كلمة المرور؟</a>
               </div>
             ) : (
               <label className="flex items-center gap-2 text-sm text-[#5B6B7F]">
-                <input type="checkbox" className="accent-[#00A6A6] w-4 h-4" />
+                  <input type="checkbox" className=" rounded border border-[#071e4a] accent-[#071e4a] w-4 h-4" />
                 أوافق على <a href="#" style={{ color: TEAL }}>الشروط والأحكام</a> و
                 <a href="#" style={{ color: TEAL }}>سياسة الخصوصية</a>
               </label>
@@ -109,7 +110,7 @@ export default function AuthPage() {
             </button>
           </p>
 
-          {isLogin && (
+          {/* {isLogin && (
             <>
               <div className="flex items-center gap-4 my-6 text-sm text-[#9AA9BC]">
                 <span className="flex-1 h-px bg-[#DCE6EF]" /> أو تابع عبر <span className="flex-1 h-px bg-[#DCE6EF]" />
@@ -119,7 +120,7 @@ export default function AuthPage() {
                 <button className="border border-[#DCE6EF] rounded-xl py-3 font-semibold">&nbsp; Apple</button>
               </div>
             </>
-          )}
+          )} */}
 
           <p className="mt-10 text-center text-xs text-[#9AA9BC]">جميع الحقوق محفوظة © 2026 QAWAM TECH.</p>
         </main>

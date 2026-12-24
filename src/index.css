@@ -6,6 +6,25 @@
   --color-teal: #038a8f;
 }
 
+@layer base {
+  input[type="checkbox"] {
+    appearance: none;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid #00A6A6;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  input[type="checkbox"]:checked {
+    background: #00A6A6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8l3 3 5-6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center / cover;
+  }
+
+  input[type="checkbox"]:focus-visible {
+    outline: 2px solid #00A6A6;
+    outline-offset: 2px;
+  }
+}
 /* :root {
   --text: #6b6375;
   --text-h: #08060d;
