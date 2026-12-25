@@ -54,5 +54,11 @@
     "Select": "Select",
     "enter": "Enter",
     "mobileNumber": "Mobile number"
+  },
+  "accessDenied": {
+    "cannotAccess": "Access Denied",
+    "helperText": "You don't have permission to view this page.",
+    "goBack": "Go Back",
+    "backToHome": "Back to Home"
   }
 }

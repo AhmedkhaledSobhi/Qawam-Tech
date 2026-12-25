@@ -2,18 +2,16 @@ import React, { useEffect } from "react";
 import './App.css'
 
 import { useTranslation } from 'react-i18next';
-import Login from './pages/Authentication/Login';
-import AuthPage from './pages/Authentication/registers';
 import configService from './helpers/config';
 import { ToastContainer } from 'react-toastify';
 import "react-toastify/dist/ReactToastify.css";
-import Register from "./pages/Authentication/Register";
+import Route from "./Routes";
 
 function App() {
   const { i18n } = useTranslation();
   // Only log in development environment
-  if (process.env.NODE_ENV !== "production") {
-    console.log("Current NODE_ENV:", process.env.NODE_ENV);
+  if (import.meta.env.DEV) {
+    console.log("Current mode:", import.meta.env.MODE);
     console.log(
       "GTM enabled:",
       configService.loaded ? configService.gtmEnabled : "Config not loaded yet"
@@ -50,11 +48,8 @@ function App() {
   return (
     <React.Fragment>
       <ToastContainer />
-
-      {/* <Login /> */}
-      <Register />
+      <Route />      
       
-      {/* <AuthPage /> */}
     </React.Fragment>
   )
 }

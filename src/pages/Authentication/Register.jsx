@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import logo from '../../assets/image/favicon.svg';
+import logo from '../../assets/images/favicon.svg';
 import { BarChart3, ChevronLeft, ChevronRight, Lock, Mail, MoveLeft, MoveRight, Phone, ShieldCheck, UserRound, Users } from 'lucide-react';
 
 import FormInput from '@/components/ui/form-input';
@@ -7,8 +7,10 @@ import { useTranslation } from 'react-i18next';
 import * as Yup from "yup";
 import i18next from "i18next";
 import { Formik } from 'formik';
+import { useNavigate } from 'react-router';
 export default function Register() {
   const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
 
   const features = [
     [BarChart3, t("auth.registers.smartReports"), t("auth.registers.realTimeTracking")],
@@ -33,7 +35,7 @@ export default function Register() {
     setLang(lang);
   };
 
-  document.title = t("auth.login.title");
+  document.title = t("auth.registers.title");
   return (
     <div dir={i18n.dir()} className="min-h-screen flex items-center justify-center bg-[#EEF2F6] p-3 font-[Almarai]">
       <div className="flex w-full full max-w-5xl bg-white rounded-[28px] overflow-hidden shadow-2xl">
@@ -53,7 +55,7 @@ export default function Register() {
             </p>
 
             <div className="my-8 w-full">
-              <ul className="space-y-4 text-right">
+              <ul className="space-y-4 text-start">
                 {features.map(([Icon, title, text]) => (
                   <li key={title} className="flex items-center  gap-3">
                     <span className="rounded-lg bg-teal p-2"><Icon className="size-6" /></span>
@@ -133,7 +135,13 @@ export default function Register() {
                 .required(
                   t("auth.login.PasswordConfirmationRequired")
                 ),
+              acceptTerms: Yup.boolean().oneOf([true], t("auth.registers.acceptTermsRequired")),
             })}
+            onSubmit={(values) => {
+              const { countryCode, phone, acceptTerms, ...data } = values;
+              const dialCode = countries.find((c) => c.id === countryCode)?.code.split(" ")[1];
+              console.log({ ...data, phone: `${dialCode}${phone}` }); // استبدلها بالـ API call
+            }}
           >
             {({
               handleSubmit,
@@ -146,7 +154,7 @@ export default function Register() {
               setFieldValue,
               resetForm,
             }) => (
-              <form className="mt-8 space-y-3.5" onSubmit={(e) => e.preventDefault()}>
+              <form className="mt-8 space-y-3.5" onSubmit={handleSubmit} noValidate>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <FormInput
                     label={t("auth.login.fullName")}
@@ -225,10 +233,22 @@ export default function Register() {
                   />
                 </div>
 
-                <label className="flex items-center gap-2 text-sm text-[#5B6B7F]">
-                  <input type="checkbox" className=" rounded border border-[#071e4a] accent-[#071e4a] w-4 h-4" />
-                  {t("auth.registers.agreeTo")}<a href="#" className='text-teal'>{t("auth.registers.termsAndConditions")}</a> 
-                </label>
+                <div>
+                  <label className="flex items-center gap-2 text-sm text-[#5B6B7F]">
+                    <input 
+                      type="checkbox" 
+                      name="acceptTerms"
+                      checked={values.acceptTerms}
+                      onChange={handleChange}
+                      onBlur={handleBlur} 
+                      className="accent-[#071e4a] w-4 h-4" 
+                    />
+                    {t("auth.registers.agreeTo")}<a href="#" className='text-teal'>{t("auth.registers.termsAndConditions")}</a> 
+                  </label>
+                  {touched.acceptTerms && errors.acceptTerms && (
+                    <p className="mt-1 text-xs text-red-500">{errors.acceptTerms}</p>
+                  )}
+                </div>
                 <button className="w-full py-3.5 rounded-xl text-white font-bold hover:opacity-90 flex items-center justify-center bg-teal">
                   {t("auth.registers.title")}
                   {i18n.language === "ar" ? (
@@ -242,7 +262,7 @@ export default function Register() {
           </Formik>
           <p className="mt-6 text-center text-sm text-[#5B6B7F]">
             {t("auth.registers.alreadyHaveAccount")}{" "}
-            <button onClick={() => ""} className="font-bold text-teal ms-1">
+            <button onClick={() => navigate("/login")} className="font-bold text-teal ms-1">
               {t("auth.login.title")}
             </button>
           </p>

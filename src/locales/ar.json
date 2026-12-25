@@ -59,5 +59,11 @@
     "Select": "اختر",
     "enter": "أدخل",
     "mobileNumber": "رقم الجوال"
+  },
+  "accessDenied": {
+    "cannotAccess": "غير مسموح بالدخول",
+    "helperText": "ليس لديك صلاحية لعرض هذه الصفحة.",
+    "goBack": "رجوع",
+    "backToHome": "الرئيسية"
   }
 }

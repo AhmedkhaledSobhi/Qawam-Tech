@@ -1,5 +1,5 @@
 import { useState } from "react";
-import logo from '../../assets/image/favicon.svg';
+import logo from '../../assets/images/favicon.svg';
 
 import { ArrowLeft, BarChart3, Lock, Mail, Settings, ShieldCheck } from 'lucide-react';
 

@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
-import logo from '../../assets/image/favicon.svg';
+import logo from '../../assets/images/favicon.svg';
 import { BarChart3, ChevronLeft, ChevronRight, Lock, Mail, MoveLeft, MoveRight, Phone, Settings, ShieldCheck } from 'lucide-react';
 import FormInput from '@/components/ui/form-input';
 import { useTranslation } from 'react-i18next';
 import * as Yup from "yup";
 import { Formik } from "formik";
 import i18next from "i18next";
+import { useNavigate } from 'react-router';
 
 export default function Login() {
   const { t, i18n } = useTranslation();
-  
+  const navigate = useNavigate();
+
   const stats = [
     [BarChart3, t("auth.login.accurateAnalytics")],
     [ShieldCheck, t("auth.login.highSecurity")],
@@ -93,6 +95,7 @@ export default function Login() {
             </div>
           </div>
           <Formik
+            key={phoneLogin ? "phone" : "email"} // يصفّر القيم والأخطاء عند التبديل
             initialValues={{
               email: "",
               countryCode: "20", 
@@ -100,22 +103,35 @@ export default function Login() {
               password: "",
             }}
             validationSchema={Yup.object({
-              phone: Yup.string()
-                .required(t("login.mobileNumberValidation"))
-                .matches(
-                  /^05\d{8}$/,
-                  t("login.enterSaudiCorrectNumber")
-                ),
-              email: Yup.string()
-                .matches(
-                  /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,
-                  t("auth.login.EmailFormat")
-                )
-                .required(t("auth.login.EmailRequired")),
+              ...(phoneLogin
+                ? {
+                  mobile: Yup.string()
+                      .required(t("login.mobileNumberValidation"))
+                      .matches(
+                        /^05\d{8}$/,
+                        t("login.enterSaudiCorrectNumber")
+                      ),
+                } : {
+                  email: Yup.string()
+                    .matches(
+                      /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,
+                      t("auth.login.EmailFormat")
+                    )
+                    .required(t("auth.login.EmailRequired")),
+                }
+              ),
               password: Yup.string()
                 .required(t("auth.login.passwordValidation"))
                 .min(6, t("auth.login.passwordMinLength")),
             })}
+            onSubmit={(values) => {
+              const { email, mobile, countryCode, password } = values;
+              const dialCode = countries.find((c) => c.id === countryCode)?.code.split(" ")[1];
+              const payload = phoneLogin
+                ? { mobile: `${dialCode}${mobile}`, password }
+                : { email, password };
+              console.log(payload); // استبدلها بالـ API call
+            }}
           >
             {({
               handleSubmit,
@@ -128,7 +144,7 @@ export default function Login() {
               setFieldValue,
               resetForm,
             }) => (
-              <form className="mt-8 space-y-5" onSubmit={(e) => e.preventDefault()}>
+              <form className="mt-8 space-y-5" onSubmit={handleSubmit} noValidate>
                 {phoneLogin? (
                   <FormInput
                     label={t("common.mobileNumber")}
@@ -171,7 +187,6 @@ export default function Login() {
                   type="password"
                   name="password"
                   placeholder={`${t("common.enter")} ${t("auth.login.password")}`}
-                  // description="أدخل كلمة المرور الخاصة بحسابك."
                   required
                   value={values.password}
                   onChange={handleChange}
@@ -212,7 +227,7 @@ export default function Login() {
           </div>
           <p className="mt-6 text-center text-sm text-[#5B6B7F]">
             {t("auth.login.dont_have_account")} {" "}
-            <button onClick={()=>""} className="font-bold ms-2 text-teal">
+            <button onClick={() => navigate("/register")} className="font-bold ms-2 text-teal">
               {t("auth.login.createNewAccount")}
             </button>
           </p>
