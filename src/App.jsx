@@ -51,7 +51,7 @@ function App() {
     <React.Fragment>
       <ToastContainer />
 
-      <Login />
+      {/* <Login /> */}
       <Register />
       
       {/* <AuthPage /> */}
