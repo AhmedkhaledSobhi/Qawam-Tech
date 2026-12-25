@@ -111,7 +111,7 @@ export default function FormInput({
           {...props}
           id={id}
           type={isPassword && show ? "text" : type}
-          dir={dir}
+          dir={dir ?? (type === "tel" && i18n.dir())}
           required={required}
           placeholder={`${placeholder} ${t("common.placeholder")}`}
           className={`h-full! border-0! px-2 text-sm shadow-none! ring-0! outline-none! ${isRtl ? "text-right" : "text-left"}`}
