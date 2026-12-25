@@ -90,11 +90,9 @@ export default function FormInput({
                 <DropdownMenuItem
                   key={item.id}
                   onClick={() => onPrefixChange(item.code)}
-                  className={`cursor-pointer gap-2 ${item.code === prefixValue ? "bg-navy/5 text-teal" : ""
-                    }`}
+                  className={`cursor-pointer gap-2 ${item.code === prefixValue ? "bg-navy/5 text-teal" : ""}`}
                 >
                   <span>{item.code}</span>
-                  {/* <span className="text-slate-400">{item.label}</span> */}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
