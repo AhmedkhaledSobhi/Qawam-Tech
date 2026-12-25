@@ -1,120 +1,61 @@
-import { useState } from 'react'
+import React, { useEffect } from "react";
 import './App.css'
-import AuthPage from './auth/register'
+
+import { useTranslation } from 'react-i18next';
+import Login from './pages/Authentication/Login';
+import AuthPage from './pages/Authentication/registers';
+import configService from './helpers/config';
+import { ToastContainer } from 'react-toastify';
+import "react-toastify/dist/ReactToastify.css";
+import Register from "./pages/Authentication/Register";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const { i18n } = useTranslation();
+  // Only log in development environment
+  if (process.env.NODE_ENV !== "production") {
+    console.log("Current NODE_ENV:", process.env.NODE_ENV);
+    console.log(
+      "GTM enabled:",
+      configService.loaded ? configService.gtmEnabled : "Config not loaded yet"
+    );
+  }
+  useEffect(() => {
+    document.body.dir = i18n.dir();
+    document.documentElement.lang = i18n.dir() == "ltr" ? "en" : "ar";
+    document.documentElement.dir = i18n.dir();
+  }, [i18n.dir]);
 
+  /**
+   * Initialize and control the ElevenLabs AI chat widgets
+   *
+   * This effect handles:
+   * 1. Checking if ElevenLabs feature is enabled via environment variable
+   * 2. Displaying the correct language widget based on current language direction
+   * 3. Toggling visibility between Arabic/English widgets based on RTL/LTR mode
+  */
+  useEffect(() => {
+    if (configService.showElevenlabs === true) {
+      const widgetAr = document.getElementById("elevenlabs-widget-ar");
+      const widgetEn = document.getElementById("elevenlabs-widget-en");
+
+      if (widgetAr && widgetEn) {
+        const isRtl = i18n.dir() === "rtl";
+
+        // Show Arabic widget when RTL, English widget when LTR
+        widgetAr.style.display = isRtl ? "block" : "none";
+        widgetEn.style.display = isRtl ? "none" : "block";
+      }
+    }
+  }, [i18n.dir]);
   return (
-    <>
-      <AuthPage />
-      {/* <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <React.Fragment>
+      <ToastContainer />
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section> */}
-    </>
+      <Login />
+      <Register />
+      
+      {/* <AuthPage /> */}
+    </React.Fragment>
   )
 }
 

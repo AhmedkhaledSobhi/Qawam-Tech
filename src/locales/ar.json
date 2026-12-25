@@ -1,0 +1,63 @@
+{
+  "auth": {
+    "login": {
+      "badge": "منصة ذكية",
+      "heading": "لإدارة أعمالك بثقة",
+      "description": "حلول برمجية متكاملة تساعدك على متابعة الأداء، تحليل البيانات، واتخاذ قرارات أفضل.",
+      "fasterPerformance": "أداء أسرع",
+      "highSecurity": "أمان عالي",
+      "accurateAnalytics": "تحليلات دقيقة",
+      "title": "تسجيل الدخول",
+      "description2": "مرحباً بعودتك! سجل دخولك للمتابعة إلى لوحة التحكم.",
+      "fullName": "الاسم بالكامل",
+      "email": "البريد الإلكتروني",
+      "remeber_me": "تذكرني",
+      "password": "كلمة المرور",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "PasswordDoesNotmatch": "كلمة المرور غير متطابقة",
+      "PasswordConfirmationRequired": "تأكيد كلمة المرور مطلوب",
+      "submit": "تسجيل الدخول",
+      "loginByEmail": "تسجيل الدخول عن طريق الإيميل",
+      "LoginByMobile": "تسجيل الدخول عن طريق رقم الجوال",
+      "createNewAccount": "إنشاء حساب جديد",
+      "dont_have_account": "ليس لديك حساب ؟",
+      "forget_password": "نسيت كلمة المرور ؟",
+      "EmailRequired": "الإيميل مطلوب",
+      "EmailFormat": "صيغة الإيميل خاطئة",
+      "passwordValidation": "الرقم السري مطلوب",
+      "passwordMinLength": "يجب أن يتكون الرقم السري من الأقل 6 أحرف"
+
+    },
+    "registers": {
+      "badge": "انضم إلى",
+      "heading": "الآن",
+      "description": "أنشئ حسابك وابدأ رحلتك نحو إدارة أعمالك بكفاءة واحترافية أكبر.",
+      "title": "إنشاء حساب جديد",
+      "agreeTo": "أوافق على",
+      "termsAndConditions": "الشروط والأحكام !",
+      "and": "و",
+      "privacyPolicy": "سياسة الخصوصية",
+      "alreadyHaveAccount": "لديك حساب بالفعل؟",
+      "description2": "أنشئ حسابك مجاناً وابدأ باستخدام المنصة.",
+
+      "smartReports": "تقارير ولوحات متابعة ذكية",
+      "realTimeTracking": "تابع أداء عملك لحظة بلحظة",
+      "teamCollaboration": "تعاون فعال لفريقك",
+      "workAnywhere": "اعمل مع فريقك من أي مكان",
+      "secureEncryptedData": "بيانات آمنة ومشفرة",
+      "completeProtection": "حماية كاملة لمعلوماتك",
+
+
+      "": ""
+      
+    }
+  },
+  "common": {
+    "Back": "العودة",
+    "required": "مطلوب",
+    "placeholder": "....",
+    "Select": "اختر",
+    "enter": "أدخل",
+    "mobileNumber": "رقم الجوال"
+  }
+}

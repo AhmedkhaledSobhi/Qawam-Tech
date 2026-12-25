@@ -1,0 +1,58 @@
+{
+  "auth": {
+    "login": {
+      "badge": "Smart Platform",
+      "heading": "Manage Your Business with Confidence",
+      "description": "Comprehensive software solutions that help you monitor performance, analyze data, and make better decisions.",
+      "fasterPerformance": "Faster Performance",
+      "highSecurity": "High Security",
+      "accurateAnalytics": "Accurate Analytics",
+      "title": "Login",
+      "description2": "Welcome back! Sign in to continue to your dashboard.",
+      "fullName": "Full Name",
+      "email": "Email Address",
+      "remeber_me": "Remember me",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "PasswordDoesNotmatch": "Password does not match",
+      "PasswordConfirmationRequired": "Password confirmation required",
+      "submit": "Login",
+      "loginByEmail": "Login using email",
+      "LoginByMobile": "Login using mobile number",
+      "createNewAccount": "create a new account",
+      "dont_have_account": "You don't have an account?",
+      "forget_password": "Forgot your password?",
+      "EmailRequired": "Email is required",
+      "EmailFormat": "Invalid email format",
+      "passwordValidation": "password is required",
+      "passwordMinLength": "The password must consist of at least 6 characters"
+    },
+    "registers": {
+      "badge": "Join",
+      "heading": "Now",
+      "description": "Create your account and start your journey toward managing your business more efficiently and professionally.",
+      "title": "Create a New Account",
+      "agreeTo": "I agree to the",
+      "termsAndConditions": "Terms and Conditions !",
+      "and": "and",
+      "privacyPolicy": "Privacy Policy",
+      "alreadyHaveAccount": "Already have an account?",
+      "description2": "Create your free account and start using the platform.",
+      "createAccount": "Create Account",
+      "smartReports": "Smart Reports and Dashboards",
+      "realTimeTracking": "Monitor Your Business Performance in Real Time",
+      "teamCollaboration": "Effective Team Collaboration",
+      "workAnywhere": "Work with Your Team from Anywhere",
+      "secureEncryptedData": "Secure and Encrypted Data",
+      "completeProtection": "Complete Protection for Your Information"
+    }
+  },
+  "common": {
+    "Back": "Back",
+    "required": "required",
+    "placeholder": "....",
+    "Select": "Select",
+    "enter": "Enter",
+    "mobileNumber": "Mobile number"
+  }
+}

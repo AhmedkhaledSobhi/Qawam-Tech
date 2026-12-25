@@ -1,17 +1,31 @@
 import { useState } from "react";
+import logo from '../../assets/image/favicon.svg';
+
+import { ArrowLeft, BarChart3, Lock, Mail, Settings, ShieldCheck } from 'lucide-react';
 
 /* QAWAM TECH — Login / Register (flat colors, no gradient, RTL Arabic) */
-const NAVY = "#071E4A";
+// const NAVY = "#071E4A";
+// const NAVY = "#1E3A5F";
+// const NAVY = "#01163f";
+const NAVY = "";
 const TEAL = "#00A6A6";
-// #071e4a
-import logo from '../assets/image/favicon.svg';
+// const TEAL = "#2A9D8F"; 
+
+const stats = [
+  [BarChart3, 'تحليلات دقيقة'],
+  [ShieldCheck, 'أمان عالي'],
+  [Settings, 'أداء أسرع'],
+];
+
 function SidePanel({ mode }) {
   return (
-    <aside className="hidden lg:flex w-[38%] flex-col justify-between p-10 text-white" style={{ background: NAVY }}>
+    <aside className="hidden lg:flex w-[35%] flex-col justify-between p-10 text-white bg-navy" style={{ background: NAVY }}>
       <div className="text-center mt-10">
         <img src={logo} alt="QAWAM" className="w-24 h-24 mx-auto rounded-3xl bg-white p-2" />
         <h2 className="mt-8 text-3xl font-bold leading-snug">
-          {mode === "login" ? <>منصة ذكية<br />لإدارة أعمالك بثقة</> : <>انضم إلى<br />قوام تك الآن</>}
+          {mode === "login" ? <>منصة ذكية<br />لإدارة أعمالك بثقة</> : <>انضم إلى<br />
+            QAWAM<span className="me-2" style={{ color: TEAL }}>TECH</span> الآن
+          </>}
         </h2>
         <div className="w-12 h-1 mx-auto my-5 rounded" style={{ background: TEAL }} />
         <p className="text-white/75 leading-relaxed">
@@ -19,6 +33,13 @@ function SidePanel({ mode }) {
             ? "حلول برمجية متكاملة تساعدك على متابعة الأداء، تحليل البيانات، واتخاذ قرارات أفضل."
             : "أنشئ حسابك وابدأ رحلتك نحو إدارة أعمالك بكفاءة واحترافية أكبر."}
         </p>
+      <div className="mt-8 w-full">
+        <ul className="mt-16 grid grid-cols-3 divide-x divide-white/20 text-xs">
+          {stats.map(([Icon, text]) => (
+            <li key={text} className="flex flex-col items-center gap-2"><Icon className="size-7" />{text}</li>
+          ))}
+        </ul>
+      </div>
       </div>
       <p className="text-center tracking-[0.3em] text-white/60 text-xs">QAWAM TECH •</p>
     </aside>
@@ -34,7 +55,7 @@ export default function AuthPage() {
   const isLogin = mode === "login";
 
   return (
-    <div dir="rtl" className="min-h-screen flex items-center justify-center bg-[#EEF2F6] p-4 font-[Cairo]">
+    <div dir="rtl" className="min-h-screen flex items-center justify-center bg-[#EEF2F6] p-4 font-[Almarai]">
       <div className="flex w-full max-w-5xl bg-white rounded-[28px] overflow-hidden shadow-2xl">
         <SidePanel mode={mode} />
 
